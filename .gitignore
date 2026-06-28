@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist1/
+out/
+build/
+*.exe
+*.7z
+.env
+*.log
+.DS_Store

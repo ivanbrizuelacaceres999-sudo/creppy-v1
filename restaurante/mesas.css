@@ -1,0 +1,861 @@
+/* =====================================================
+   🌈 VARIABLES BASE
+   ===================================================== */
+:root {
+  --violeta: #7b5cff;
+  --violeta-soft: #f1edff;
+  --gris: #e5e7eb;
+  --gris-oscuro: #6b7280;
+  --fondo: #f8f9fc;
+  --blanco: #ffffff;
+  --sombra: 0 8px 20px rgba(0,0,0,0.08);
+  --radio: 14px;
+  --trans: 0.18s ease;
+}
+
+/* =====================================================
+   🧱 GRID DE MESAS
+   ===================================================== */
+#grid-mesas-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+
+.mesa-cuadro {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 18px 12px;
+  border: 2px solid var(--gris);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--trans);
+}
+
+.mesa-cuadro:hover {
+  background: var(--violeta-soft);
+  border-color: var(--violeta);
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   🍽️ GESTOR DE MESA
+   ===================================================== */
+#mesas {
+  padding: 20px;
+}
+
+.mesa {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.mesa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--violeta), #9f8cff);
+  color: white;
+  padding: 16px 20px;
+}
+
+.mesa-header strong {
+  font-size: 1.1rem;
+}
+
+.orden-completa-btn {
+  background: white;
+  color: var(--violeta);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--trans);
+}
+
+.orden-completa-btn:hover {
+  background: var(--violeta-soft);
+}
+
+/* =====================================================
+   📋 FORMULARIO
+   ===================================================== */
+.formulario-orden {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.formulario-orden th {
+  background: var(--fondo);
+  padding: 10px;
+  font-size: 0.85rem;
+  color: var(--gris-oscuro);
+}
+
+.formulario-orden td {
+  padding: 10px;
+}
+
+.formulario-orden input[type="number"] {
+  width: 70px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--gris);
+}
+
+/* =====================================================
+   🟣 MI SELECT (BASE)
+   ===================================================== */
+.mi-select {
+  position: relative;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.mi-select-display {
+  background: var(--blanco);
+  border: 2px solid var(--gris);
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: var(--trans);
+}
+
+.mi-select-display:hover {
+  border-color: var(--violeta);
+  background: var(--violeta-soft);
+}
+
+/* =====================================================
+   📂 PANEL DESPLEGABLE (ACORDEÓN)
+   ===================================================== */
+.mi-select-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  background: var(--blanco);
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+  z-index: 50;
+  padding: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+/* SUBMENÚ */
+.mi-select-sub {
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--fondo);
+  margin-bottom: 4px;
+  transition: var(--trans);
+}
+
+.mi-select-sub:hover {
+  background: var(--violeta-soft);
+  color: var(--violeta);
+}
+
+/* ITEMS */
+.mi-select-panel ul {
+  list-style: none;
+  padding-left: 10px;
+  margin-bottom: 6px;
+}
+
+.mi-select-panel li {
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--trans);
+}
+
+.mi-select-panel li:hover {
+  background: var(--violeta);
+  color: white;
+}
+
+/* =====================================================
+   🟣 MI SELECT SIMPLE (AGREGADOS)
+   ===================================================== */
+.mi-select-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  background: var(--blanco);
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+  z-index: 50;
+  max-height: 220px;
+  overflow-y: auto;
+  list-style: none;
+  padding: 6px;
+}
+
+.mi-select-options li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--trans);
+}
+
+.mi-select-options li:hover {
+  background: var(--violeta);
+  color: white;
+}
+
+/* =====================================================
+   ➕ BOTÓN AGREGAR ORDEN
+   ===================================================== */
+.add-orden-btn {
+  margin: 16px;
+  background: var(--violeta);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--trans);
+}
+
+.add-orden-btn:hover {
+  background: #5f46d6;
+}
+
+/* =====================================================
+   📦 PEDIDOS
+   ===================================================== */
+.pedidos-mesa {
+  padding: 16px;
+  border-top: 1px solid var(--gris);
+}
+
+.pedido-item {
+  background: var(--violeta-soft);
+  border-left: 5px solid var(--violeta);
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+/* =====================================================
+   ⬅ VOLVER
+   ===================================================== */
+.btn-volver-mesas {
+  margin-top: 20px;
+  background: transparent;
+  border: none;
+  color: var(--violeta);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-volver-mesas:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   📱 MOBILE
+   ===================================================== */
+@media (max-width: 600px) {
+  .mesa-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .formulario-orden th,
+  .solo-electron {
+    display: none;
+  }
+}
+/* =====================================================
+   📦 PEDIDOS — CONTENEDOR
+   ===================================================== */
+.pedidos-mesa {
+  margin-top: 20px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.pedidos-mesa h3 {
+  margin: 0 0 14px 0;
+  font-size: 1.1rem;
+  color: #374151;
+}
+
+/* =====================================================
+   📋 TABLA DE PEDIDOS
+   ===================================================== */
+.tabla-pedidos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla-pedidos thead th {
+  background: #f3f4f6;
+  color: #4b5563;
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tabla-pedidos tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.tabla-pedidos tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* columnas numéricas más compactas */
+.tabla-pedidos .p-cant,
+.tabla-pedidos .p-unit,
+.tabla-pedidos .p-total {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* =====================================================
+   ⏳ ESTADO PEDIDO (ADMIN)
+   ===================================================== */
+.estado-pedido .btn-estado-pedido {
+  background: #fde68a;
+  color: #92400e;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.estado-pedido .btn-estado-pedido.entregado {
+  background: #bbf7d0;
+  color: #065f46;
+}
+
+.estado-pedido .btn-estado-pedido:hover {
+  filter: brightness(0.95);
+}
+
+/* =====================================================
+   ❌ ELIMINAR PEDIDO (ADMIN)
+   ===================================================== */
+.btn-eliminar-pedido {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: 0.2s ease;
+}
+
+.btn-eliminar-pedido:hover {
+  background: #fee2e2;
+}
+
+/* =====================================================
+   💰 TOTAL MESA (HEADER)
+   ===================================================== */
+.mesa-header-total {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+  background: rgba(255,255,255,0.18);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* =====================================================
+   🧭 ACCIONES FINALES (ADMIN)
+   ===================================================== */
+.acciones-mesa {
+  display: flex;
+  gap: 16px;
+  margin-top: 22px;
+  justify-content: flex-end;
+}
+
+/* =====================================================
+   🖨️ BOTÓN IMPRIMIR
+   ===================================================== */
+.btn-imprimir {
+  min-width: 180px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 2px solid #7b5cff;
+  background: #ffffff;
+  color: #7b5cff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-imprimir:hover {
+  background: #f1edff;
+}
+
+/* =====================================================
+   📤 BOTÓN ENVIAR AL CIERRE
+   ===================================================== */
+.btn-enviar-cierre {
+  min-width: 220px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  border: none;
+  background: linear-gradient(135deg, #7b5cff, #9f8cff);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(123,92,255,0.35);
+  transition: 0.2s ease;
+}
+
+.btn-enviar-cierre:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* =====================================================
+   🔐 ADMIN (para después)
+   ===================================================== */
+/*
+.admin {
+  display: none;
+}
+*/
+
+/* =====================================================
+   📱 MOBILE
+   ===================================================== */
+@media (max-width: 700px) {
+  .acciones-mesa {
+    flex-direction: column;
+  }
+
+  .btn-imprimir,
+  .btn-enviar-cierre {
+    width: 100%;
+  }
+}
+/* ===============================
+   🍳 BOTÓN ENVIAR A COCINA
+   =============================== */
+.btn-enviar-cocina {
+  background: linear-gradient(135deg, #ffcc33, #f5b700);
+  color: #222;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-enviar-cocina:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.btn-enviar-cocina:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+/* ===============================
+/* =====================================================
+   📱 MOBILE FIX COMPLETO — SCROLL + TAMAÑOS
+   ===================================================== */
+@media (max-width: 700px) {
+
+  /* ===============================
+     📦 TARJETA PRINCIPAL MÁS CHICA
+     =============================== */
+  .mesa {
+    width: 94% !important;
+    margin: 12px auto !important;
+    min-width: 0 !important;
+    border-radius: 18px;
+    overflow: visible !important;
+  }
+
+  /* ===============================
+     📋 CONTENIDO PRINCIPAL
+     (formulario + pedidos)
+     =============================== */
+  .mesa-content {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* fuerza scroll horizontal real */
+  .formulario-orden,
+  .tabla-pedidos {
+    min-width: 720px;
+  }
+
+  /* ===============================
+     📦 PEDIDOS CON SCROLL VERTICAL
+     =============================== */
+  .pedidos-mesa {
+    max-height: 45vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* ===============================
+     ⬅ BOTÓN VOLVER FIJO (APP STYLE)
+     =============================== */
+  .btn-volver-mesas {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    background: linear-gradient(135deg, #7b5cff, #9f8cff);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(123,92,255,0.4);
+  }
+
+  /* espacio extra para que el botón no tape contenido */
+  #mesas {
+    padding-bottom: 90px;
+  }
+}
+@media (max-width: 700px) {
+
+  /* cada fila se apila como columna */
+  .formulario-orden tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  /* todas las celdas ocupan ancho completo */
+  .formulario-orden td {
+    width: 100%;
+    display: flex;         /* mantiene input y select en fila dentro de la celda */
+    flex-direction: row;   /* input y mi-select alineados */
+    gap: 6px;
+  }
+
+  /* forzar el orden visual de las columnas para que el input fantasma no aparezca primero */
+  .formulario-orden td.col-consumicion {
+    order: 0;   /* consumisión arriba */
+  }
+
+  .formulario-orden td.col-agregados {
+    order: 1;   /* agregados debajo */
+  }
+
+  .formulario-orden td.col-cantidad,
+  .formulario-orden td.col-cantidad-agregados {
+    order: 2;   /* cantidad y cantidad de agregados al final */
+  }
+
+  /* ocultamos encabezados en mobile */
+  .formulario-orden th {
+    display: none !important;
+  }
+}
+@media (min-width: 701px) {
+
+  /* PEDIDOS MESA - scroll vertical */
+  .pedidos-mesa {
+    max-height: 60vh; /* limita altura */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-bottom: 12px; /* espacio antes del total y botones */
+  }
+
+  /* ACCIONES FINALES - debajo del total */
+  .acciones-mesa {
+    display: flex;
+    gap: 16px;           /* separación entre botones */
+    margin-top: 12px;    /* distancia del total */
+    justify-content: flex-end; /* alineación a la derecha */
+  }
+
+  .acciones-mesa .btn-imprimir,
+  .acciones-mesa .btn-enviar-cierre {
+    position: static;    /* en flujo normal, no absoluto */
+    width: auto;
+  }
+
+  /* BOTÓN VOLVER - esquina inferior izquierda */
+  .btn-volver-mesas {
+    position: fixed;     /* fijo en la ventana */
+    bottom: 20px;        /* distancia del borde inferior */
+    left: 20px;          /* distancia del borde izquierdo */
+    z-index: 1000;
+
+    background: linear-gradient(135deg, #7b5cff, #9f8cff);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(123,92,255,0.4);
+  }
+}
+/* =====================================================
+   💰 PAGOS + DESCUENTO
+   ===================================================== */
+
+/* ===============================
+   ➕ BOTÓN AGREGAR PAGO / DESCUENTO
+   =============================== */
+.btn-agregar-pago,
+.btn-descuento {
+  background: #7c3aed; /* lila */
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-agregar-pago:hover,
+.btn-descuento:hover {
+  background: #6d28d9;
+}
+
+/* ===============================
+   💰 CONTENEDOR PAGOS
+   =============================== */
+.metodo-pago-mesa {
+  margin-top: 10px;
+  padding: 10px;
+  border-top: 1px dashed #d8b4fe;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ===============================
+   🧾 INPUT DE PAGO (UNA FILA)
+   =============================== */
+.pago-detalle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* método */
+.input-metodo-pago {
+  min-width: 160px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+/* monto */
+.input-monto-pago {
+  width: 120px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  text-align: right;
+}
+
+/* ===============================
+   💾 BOTÓN GUARDAR PAGO
+   =============================== */
+.btn-guardar-pago {
+  background: #22c55e;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-guardar-pago:hover {
+  background: #16a34a;
+}
+
+/* ===============================
+   ❌ BOTÓN ELIMINAR PAGO
+   =============================== */
+.btn-eliminar-pago {
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-eliminar-pago:hover {
+  background: #dc2626;
+}
+
+/* ===============================
+   📋 LISTA DE PAGOS GUARDADOS
+   =============================== */
+.lista-pagos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.pago-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #faf5ff;
+  border: 1px solid #e9d5ff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+.pago-item .pago-metodo {
+  font-weight: 600;
+}
+
+.pago-item .pago-monto {
+  font-weight: 700;
+}
+/* =====================================================
+   💳 BOTÓN AGREGAR MÉTODO DE PAGO
+   ===================================================== */
+.btn-metodo-pago {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  color: #fff;
+
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+
+  font-weight: 700;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s;
+}
+
+.btn-metodo-pago:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.5);
+}
+
+.btn-metodo-pago:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(124, 58, 237, 0.4);
+}
+/* ==========================================
+   🍳 BOTÓN IMPRIMIR PEDIDO (COCINA)
+========================================== */
+.btn-imprimir-cocina {
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-imprimir-cocina:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  filter: brightness(1.05);
+}
+
+.btn-imprimir-cocina:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-imprimir-cocina:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+/* ✅ Botón Marcar Entregado */
+.btn-marcar-entregado {
+  background: linear-gradient(135deg, #2ecc71, #27ae60); /* verde */
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+}
+
+.btn-marcar-entregado:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+  filter: brightness(1.05);
+}
+
+.btn-marcar-entregado:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  filter: brightness(0.95);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .btn-marcar-entregado {
+    font-size: 12px;
+    padding: 6px 10px;
+    margin-left: 6px;
+  }
+}
+
+/* 🔘 Contenedor botones cocina */
+.contenedor-botones-cocina {
+  display: flex;
+  justify-content: center; /* centrados */
+  align-items: center;
+  gap: 25px;               /* separación entre ellos */
+  margin-top: 15px;
+}

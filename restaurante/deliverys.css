@@ -1,0 +1,100 @@
+/* =====================================================
+   🛵 GRID DE DELIVERIES
+   Similar al grid de mesas
+   ===================================================== */
+
+#delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* Cada delivery (botón) */
+#delivery-grid .mesa-cuadro {
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Hover */
+#delivery-grid .mesa-cuadro:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  border-color: #a855f7; /* violeta Creppy */
+}
+
+/* Delivery activo / abierto */
+#delivery-grid .mesa-cuadro.delivery-abierto {
+  background: linear-gradient(135deg, #fde68a, #facc15);
+  border-color: #eab308;
+  color: #111827;
+}
+
+/* =====================================================
+   📱 RESPONSIVE
+   ===================================================== */
+@media (max-width: 600px) {
+  #delivery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  #delivery-grid .mesa-cuadro {
+    padding: 14px 8px;
+    font-size: 14px;
+  }
+}
+/* 🧾 Botón Imprimir Pedido (Cocina) */
+.btn-imprimir-pedido {
+  background: linear-gradient(135deg, #2f80ed, #56ccf2); /* azul */
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+}
+
+.btn-imprimir-pedido:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+  filter: brightness(1.05);
+}
+
+.btn-imprimir-pedido:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  filter: brightness(0.95);
+}
+
+/* Responsive: que no rompa header en pantallas chicas */
+@media (max-width: 768px) {
+  .btn-imprimir-pedido {
+    font-size: 12px;
+    padding: 6px 10px;
+    margin-left: 6px;
+  }
+}
+/* 🟣 Tiene items */
+.delivery-con-items {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+  color: white;
+}
+
+/* 🟡 Ya enviado */
+.delivery-enviado {
+  background: linear-gradient(135deg, #f1c40f, #f39c12);
+  color: black;
+}

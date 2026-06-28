@@ -1,0 +1,228 @@
+/* ===============================
+   🎨 VARIABLES (LILA)
+   =============================== */
+:root {
+  --lila: #9b7bdc;
+  --lila-suave: #f3effc;
+  --lila-oscuro: #7a5fc7;
+  --blanco: #ffffff;
+  --gris: #f6f6f8;
+  --texto: #333;
+}
+
+/* ===============================
+   CONTENEDOR GENERAL
+   =============================== */
+#mesas {
+  padding: 8px;
+  background: var(--gris);
+}
+
+#mesas h1 {
+  text-align: center;
+  color: var(--lila-oscuro);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+/* ===============================
+   BOTÓN NUEVA MESA
+   =============================== */
+#btn-agregar-mesa {
+  width: 100%;
+  padding: 8px;
+  background: var(--lila);
+  color: var(--blanco);
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ===============================
+   MESA
+   =============================== */
+.mesa {
+  background: var(--blanco);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.mesa.cerrada .mesa-content {
+  display: none;
+}
+
+/* ===============================
+   HEADER MESA
+   =============================== */
+.mesa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background: var(--lila);
+  color: var(--blanco);
+}
+
+.mesa-header h2 {
+  margin: 0;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mesa-header input.numero-mesa {
+  width: 42px;
+  padding: 3px 5px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.mesa-header button {
+  background: var(--blanco);
+  color: var(--lila-oscuro);
+  border: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ===============================
+   CONTENIDO
+   =============================== */
+.mesa-content {
+  padding: 8px;
+}
+
+/* ===============================
+   FORMULARIO ORDEN
+   =============================== */
+.formulario-orden {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 6px;
+}
+
+.formulario-orden th {
+  font-size: 11px;
+  color: var(--lila-oscuro);
+  padding-bottom: 2px;
+}
+
+.formulario-orden td {
+  padding: 2px 0;
+}
+
+/* ===============================
+   INPUTS
+   =============================== */
+.formulario-orden input[type="number"] {
+  width: 48px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+}
+
+/* ===============================
+   MI SELECT (CONSUMICIÓN / AGREGADOS)
+   =============================== */
+.mi-select {
+  width: 100%;
+}
+
+.mi-select-display input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+}
+
+.mi-select-display input:focus {
+  outline: none;
+  border-color: var(--lila);
+  box-shadow: 0 0 0 2px rgba(155,123,220,0.15);
+}
+
+/* ===============================
+   BOTÓN AGREGAR ORDEN
+   =============================== */
+.add-orden-btn {
+  width: 100%;
+  padding: 8px;
+  background: var(--lila-suave);
+  color: var(--lila-oscuro);
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 6px 0 10px 0;
+}
+
+/* ===============================
+   PEDIDOS CONFIRMADOS
+   =============================== */
+.pedidos-mesa {
+  background: var(--lila-suave);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.pedidos-mesa h3 {
+  margin: 0 0 6px 0;
+  font-size: 13px;
+  color: var(--lila-oscuro);
+}
+
+/* ===============================
+   PEDIDO
+   =============================== */
+.pedido {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ===============================
+   ITEM PEDIDO
+   =============================== */
+.pedido-item {
+  background: var(--blanco);
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.pedido-info strong {
+  font-size: 13px;
+  color: var(--texto);
+}
+
+.pedido-agregados-lista {
+  margin: 4px 0 0 0;
+  padding-left: 14px;
+  font-size: 12px;
+  color: #555;
+}
+
+.pedido-agregados-lista li {
+  margin-bottom: 1px;
+}
+
+/* ===============================
+   ESTADO
+   =============================== */
+.pedido-estado {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--lila-oscuro);
+  font-weight: 600;
+}

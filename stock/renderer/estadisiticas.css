@@ -1,0 +1,261 @@
+/* ======================================================
+   📈 ESTADISTICAS — CREPPY
+   CARDS CON TRIÁNGULO SUAVE (PREMIUM)
+   ====================================================== */
+
+#estadisticas-container {
+  padding: 18px;
+}
+
+/* ===============================
+   CAJAS PRINCIPALES
+   =============================== */
+.stats-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.stats-box h3,
+.stats-box h4 {
+  margin: 0 0 12px 0;
+}
+
+/* ===============================
+   GRID DE TARJETAS
+   =============================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin: 20px 0 30px;
+}
+
+/* ===============================
+   CARD INDIVIDUAL
+   =============================== */
+.stats-card {
+  background: #f9fafb;
+  border-radius: 16px;
+  padding: 22px 24px;
+  min-height: 125px;
+
+  box-shadow:
+    0 10px 26px rgba(0,0,0,0.07),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ===============================
+   TRIÁNGULO OSCURO SUAVE (MEDIA CARD)
+   =============================== */
+.stats-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    #e6e8ee 0%,
+    #d9dce3 60%,
+    #d3d6de 100%
+  );
+
+  /* triángulo ocupando media card */
+  clip-path: polygon(
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+
+  box-shadow:
+    inset 2px 0 6px rgba(0,0,0,0.04);
+
+  opacity: 1;
+}
+
+/* asegurar contenido arriba */
+.stats-card * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===============================
+   TEXTO EN LAS CARDS
+   =============================== */
+.stats-card span {
+  display: block;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.stats-card b {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+}
+
+/* ===============================
+   FILAS HORIZONTALES
+   =============================== */
+.stats-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stats-row > .stats-box {
+  flex: 1;
+  min-width: 260px;
+}
+
+/* ===============================
+   GRID 3 COLUMNAS (CATEGORÍAS)
+   =============================== */
+.stats-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.mini-box {
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+/* ===============================
+   CATEGORÍAS
+   =============================== */
+.cats {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0 0;
+}
+
+.cats li {
+  font-size: 14px;
+  padding: 3px 0;
+}
+
+/* ===============================
+   LISTAS DE PRODUCTOS
+   =============================== */
+.lista-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+  margin-top: 10px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.fila-prod {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 14px;
+}
+
+.fila-prod:last-child {
+  border-bottom: none;
+}
+
+.fila-prod:hover {
+  background: #f3f4f6;
+}
+
+/* ===============================
+   INPUTS Y SELECT
+   =============================== */
+#estadisticas-container input,
+#estadisticas-container select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid #d0d0d0;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* ===============================
+   SEPARADOR
+   =============================== */
+hr {
+  border: none;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 22px 0;
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+@media (max-width: 600px) {
+  .stats-card {
+    padding: 18px;
+    min-height: 110px;
+  }
+
+  .stats-card b {
+    font-size: 22px;
+  }
+}
+/* CONTENEDOR CON SCROLL */
+.tabla-container {
+  max-height: 420px; /* altura controlada */
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* TABLA */
+.tabla-excel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 1100px; /* para que no se rompa horizontal */
+}
+
+/* HEADER */
+.tabla-excel thead th {
+  background: #f4f4f4;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* CELDAS */
+.tabla-excel td {
+  border: 1px solid #eee;
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+
+/* HOVER */
+.tabla-excel tbody tr:hover {
+  background: #fafafa;
+}
+
+/* NUMEROS */
+.tabla-excel td:nth-child(n+2) {
+  text-align: right;
+}

@@ -1,0 +1,158 @@
+/* ===============================
+   📊 STOCK — ESTILOS
+   =============================== */
+
+#stock-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+#stock-wrap h1 {
+  margin-bottom: 12px;
+}
+
+#stock-wrap h3 {
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+/* ===============================
+   FORMULARIO GENERAL
+   =============================== */
+
+#stock-wrap input {
+  padding: 8px 10px;
+  margin: 4px 4px 4px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  outline: none;
+}
+
+#stock-wrap input:focus {
+  border-color: #9b5cff;
+}
+
+#stock-wrap button {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #9b5cff;
+  color: #fff;
+  font-weight: 500;
+}
+
+#stock-wrap button:hover {
+  background: #8148e6;
+}
+
+/* ===============================
+   LISTA DE STOCK (SIEMPRE SOMBREADA)
+   =============================== */
+
+.lista-stock {
+  margin-top: 10px;
+}
+
+/* 👇 ESTE es el sombreado permanente */
+.stock-item {
+  background: #f4f2fa;              /* sombreado base */
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* hover solo mejora, no define */
+.stock-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+/* ===============================
+   HEADER DEL ITEM
+   =============================== */
+
+.stock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.stock-header strong {
+  color: #2b2b2b;
+}
+
+.stock-header span {
+  font-weight: 600;
+  color: #5a3ec8;
+}
+
+/* ===============================
+   ACORDEÓN / DETALLE
+   =============================== */
+
+#stock-wrap [id^="detalle-"] {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffff;              /* contraste interno */
+  box-shadow: inset 0 0 0 1px #ece9f5;
+}
+
+/* ===============================
+   AGREGAR COMPRA (DENTRO DEL ACORDEÓN)
+   =============================== */
+
+.historial-box {
+  background: #f9f8fd;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.historial-box strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.historial-box input {
+  width: 120px;
+  margin-right: 6px;
+}
+
+.historial-box button {
+  background: #2fbf71;
+}
+
+.historial-box button:hover {
+  background: #27a863;
+}
+
+/* ===============================
+   HISTORIAL DE COMPRAS
+   =============================== */
+
+#stock-wrap h4 {
+  margin: 10px 0 6px;
+  font-size: 14px;
+  color: #555;
+}
+
+#stock-wrap .historial-item,
+#stock-wrap [id^="detalle-"] > div {
+  font-size: 13px;
+  padding: 4px 0;
+  color: #333;
+  border-bottom: 1px dashed #e0def0;
+}
+
+#stock-wrap [id^="detalle-"] > div:last-child {
+  border-bottom: none;
+}

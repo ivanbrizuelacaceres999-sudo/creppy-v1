@@ -1,0 +1,213 @@
+/* =====================================================
+   🟣 MONITOR — CREPPY REAL STYLE
+   ===================================================== */
+
+#monitor-mesas{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: #f6f1fa; /* violeta MUY suave */
+}
+
+/* ===== Tarjeta mesa ===== */
+.monitor-mesa{
+  background: transparent;
+}
+
+/* ===== Header acordeón ===== */
+.acordeon-header{
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+
+  background: linear-gradient(
+    135deg,
+    var(--violeta),
+    var(--violeta-oscuro)
+  );
+
+  color: var(--blanco);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(74,0,114,0.45);
+}
+
+.acordeon-header h3{
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+.acordeon-header span{
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.acordeon-header strong{
+  background: var(--amarillo);
+  color: #4a3b00;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* Hover */
+.acordeon-header:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(74,0,114,0.6);
+}
+
+/* ===== Body acordeón ===== */
+.acordeon-body{
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #ede3f5; /* violeta claro */
+}
+
+/* ===== Tabla ===== */
+.monitor-tabla{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--blanco);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(74,0,114,0.18);
+}
+
+.monitor-tabla thead th{
+  padding: 12px;
+  background: #f3e9fb;
+  color: var(--violeta-oscuro);
+  font-size: 13px;
+  font-weight: 900;
+  border-bottom: 1px solid rgba(74,0,114,0.18);
+  white-space: nowrap;
+}
+
+.monitor-tabla tbody td{
+  padding: 12px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(74,0,114,0.12);
+  vertical-align: top;
+}
+
+.monitor-tabla tbody tr:last-child td{
+  border-bottom: none;
+}
+
+/* Zebra suave */
+.monitor-tabla tbody tr:nth-child(even){
+  background: #faf6fd;
+}
+
+/* ===== Inputs / Selects ===== */
+.edit-cantidad{
+  width: 68px;
+  padding: 7px 9px;
+  border-radius: 12px;
+  border: 2px solid #e0c8f0;
+  font-weight: 800;
+  outline: none;
+}
+
+.edit-cantidad:focus{
+  border-color: var(--violeta);
+}
+
+.edit-consumicion{
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid #e0c8f0;
+  background: var(--blanco);
+  outline: none;
+  font-weight: 600;
+}
+
+.edit-consumicion:focus{
+  border-color: var(--violeta);
+}
+
+/* ===== Números ===== */
+.celda-unit{
+  font-weight: 900;
+  color: var(--violeta);
+  white-space: nowrap;
+}
+
+.celda-total{
+  font-weight: 900;
+  color: #2e7d32;
+  white-space: nowrap;
+}
+
+/* ===== Agregados ===== */
+.monitor-tabla td:nth-child(3){
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--violeta-oscuro);
+}
+
+/* Cada agregado como pill */
+.monitor-tabla td:nth-child(3) .agg-item{
+  display: inline-block;
+  margin: 3px 4px 3px 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e6d6f2;
+  border: 1px solid #caa7e3;
+  font-weight: 700;
+}
+
+/* ===== Botón eliminar ===== */
+.btn-del-fila{
+  border: none;
+  background: #f8e1ea;
+  color: #c62828;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-del-fila:hover{
+  background: #f4c6d3;
+}
+
+/* ===== Total mesa ===== */
+.monitor-total-mesa{
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.monitor-total-mesa strong{
+  background: var(--amarillo);
+  color: #4a3b00;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 1000;
+  box-shadow: 0 6px 18px rgba(255,213,79,0.45);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px){
+  .acordeon-header{
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .acordeon-header strong{
+    justify-self: flex-start;
+  }
+}

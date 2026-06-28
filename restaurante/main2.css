@@ -1,0 +1,615 @@
+/* ======= ESTILO GENERAL ======= */ 
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 20px;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+/* ======= BOTÓN AGREGAR MESA ======= */
+#btn-agregar-mesa {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 25px;
+    font-size: 18px;
+    background-color: #fff;
+    color: #4b0082;
+    border: 2px solid #4b0082;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+#btn-agregar-mesa:hover {
+    background-color: #f8f8f8;
+}
+
+/* ======= CONTENEDOR DE MESAS ======= */
+#mesas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* ======= MESA ======= */
+.mesa {
+    background-color: #fff;
+    border-radius: 12px;
+    border: 2px solid #4b0082;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* ======= CABECERA DE MESA ======= */
+.mesa-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #4b0082;
+    color: white;
+    gap: 10px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Cabecera h2 y input mesa */
+.mesa-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.mesa-header input {
+    width: 50px;
+    font-size: 14px;
+    padding: 2px 5px;
+    margin-left: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* Flecha desplegar */
+.mesa-header .flecha {
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.mesa-header .flecha.abierta {
+    transform: rotate(180deg);
+}
+
+/* Botones cabecera (Guardar, Imprimir, Eliminar) */
+.save-btn1, .save-btn2, .save-btn3 {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+}
+/* =====================================================
+   🍳 BOTÓN ENVIAR MESA COMPLETA
+   ===================================================== */
+.orden-completa-btn {
+  background-color: #ffffff;
+  color: #4b0082;              /* lila */
+  border: 2px solid #4b0082;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Sin hover, sin sombras, sin animaciones */
+
+.save-btn1 { background-color: #fff; color: #4b0082; border: 2px solid #4b0082; }
+.save-btn2 { background-color: #fff; color: #4b0082; border: 2px solid #4b0082; }
+.save-btn3 { background-color: #dc3545; color: white; border: 2px solid #a71d2a; }
+
+.save-btn1:hover, .save-btn2:hover { background-color: #f8f8f8; }
+.save-btn3:hover { background-color: #c82333; }
+
+/* ======= CONTENIDO DE LA MESA ======= */
+.mesa-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding: 0 15px;
+    border-top: 1px solid #ddd;
+    transition: max-height 0.4s ease, opacity 0.4s ease, padding 0.4s ease;
+}
+
+.mesa-content.open {
+    max-height: 1000px;
+    opacity: 1;
+    padding: 15px;
+}
+
+/* TABLA */
+.mesa-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+    border: 2px solid #4b0082;
+    border-radius: 10px;
+    overflow: visible !important; /* importante para dropdown sobre la tabla */
+}
+
+.mesa-content th, 
+.mesa-content td {
+    border: 1px solid #4b0082;
+    padding: 6px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+/* Estilos específicos de columnas */
+.cantidad, .ca {
+    width: 50px;
+    font-size: 14px;
+    padding: 2px;
+}
+
+.precio-unitario, .fila-total {
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.consumicion {
+    font-size: 16px;
+}
+
+.mesa-content input, 
+.mesa-content select {
+    padding: 3px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    border: 1px solid #4b0082;
+}
+
+/* Botón Agregar Orden */
+.add-row-btn {
+    background-color: #fff;
+    color: #4b0082;
+    font-weight: bold;
+    border: 2px solid #4b0082;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 5px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.add-row-btn:hover {
+    background-color: #f8f8f8;
+}
+
+/* Sección de total debajo de agregar orden */
+.total-section {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: right;
+}
+
+.total-section span {
+    margin-left: 10px;
+}
+
+/* Método de pago más pequeño */
+.pago-total-section select {
+    font-size: 12px;
+    padding: 2px 4px;
+}
+
+/* Colores de tabla */
+.mesa-content th {
+    background-color: #e0d4f7;
+}
+.mesa-content td {
+    background-color: #faf7ff;
+}
+/* ===================================================== */
+/* ===================================================== */
+/* 🧩 CORRECCIÓN VISUAL: Agregados prolijos */
+/* ===================================================== */
+.agregados-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  border: none !important;       /* 💅 elimina la línea o burbuja */
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 0;                 /* evita el alto vacío cuando no hay agregados */
+}
+
+/* 🔧 Cuando no hay agregados, que no se muestre espacio raro */
+.agregados-cell:empty::after {
+  content: "";                   /* evita mostrar contenido fantasma */
+  display: none;
+}
+
+/* 💄 Corrige el efecto de sombra en los selects dentro de agregados */
+.agregados-cell .mi-select-display {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border: 1px solid #4b0082;
+}
+
+.agregados-cell .mi-select-display:hover {
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* ===================================================== */
+/* 🔽 BLOQUE NUEVO PARA EL SELECT PERSONALIZADO 🔽 */
+/* ===================================================== */
+
+.mi-select {
+  position: relative; 
+  width: 180px;
+  user-select: none;
+  font-family: inherit;
+  display: inline-block;
+}
+
+.mi-select-display {
+  border: 1px solid #4b0082;
+  padding: 5px 10px;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  transition: box-shadow 0.2s ease;
+}
+
+.mi-select-display:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35); /* sombra hover más visible */
+}
+
+.mi-select-display input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+  color: #333;
+}
+
+.mi-select-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border: 1px solid #4b0082;
+  background: #fff;
+  max-height: 160px;
+  overflow-y: auto;
+  display: none;
+  z-index: 99999; /* prioridad máxima sobre todo */
+  border-radius: 6px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  list-style: none; /* quitar puntitos */
+  padding: 0;
+  margin: 0;
+}
+
+.mi-select-options li {
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  list-style: none; /* quitar puntitos */
+}
+
+.mi-select-options li:hover,
+.mi-select-options li.mi-select-highlight {
+  background: #e0c8ff; /* más visible */
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.1);
+}
+
+.mi-select.open .mi-select-options {
+  display: block;
+}
+
+
+/**/
+
+#mensaje-molesto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.mensaje-cuadradito {
+  background-color: #2ecc71;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 10px 14px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  text-align: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+  min-width: 120px;
+  max-width: 150px;
+  transition: all 0.3s ease;
+}
+
+.mensaje-cuadradito:hover {
+  opacity: 0.9;
+}
+
+/* Permite desplazamiento horizontal de toda la mesa */
+.mesa {
+  overflow-x: auto;              /* habilita el scroll horizontal */
+  overflow-y: hidden;            /* evita barras verticales innecesarias */
+  -webkit-overflow-scrolling: touch; /* hace el scroll suave en móviles */
+  display: block;
+  white-space: nowrap;           /* evita que el contenido se rompa de línea */
+}
+
+/* Mantiene todo el contenido interno alineado horizontalmente */
+.mesa-content {
+  display: inline-block;
+  min-width: 950px;              /* ancho mínimo del contenido */
+  vertical-align: top;
+}
+
+/* Scroll visible y estético */
+.mesa::-webkit-scrollbar {
+  height: 10px;                  /* altura del scroll */
+}
+
+.mesa::-webkit-scrollbar-track {
+  background: #eee;              /* color de fondo */
+}
+
+.mesa::-webkit-scrollbar-thumb {
+  background: #888;              /* color del scroll */
+  border-radius: 5px;
+}
+
+.mesa::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Opcional: en pantallas chicas */
+@media (max-width: 768px) {
+  .mesa {
+    border: 2px solid #a77be0;   /* opcional: solo para visualizar mejor el borde */
+  }
+}
+/* ===== CABECERA LILA EXTENDIDA EN TODA LA MESA ===== */
+.mesa-header {
+  position: relative;
+  background-color: #6a0dad; /* lila */
+  color: white;
+  padding: 10px;
+  border-radius: 8px 8px 0 0;
+  overflow: visible;
+}
+
+/* Esta pseudo capa crea la franja lila que se extiende a todo el ancho desplazable */
+.mesa-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -2000px;          /* se extiende mucho hacia la izquierda */
+  right: -2000px;         /* se extiende hacia la derecha */
+  height: 100%;
+  background-color: #6a0dad;
+  z-index: -1;            /* va detrás del contenido */
+}
+
+/* Para mantener la cabecera arriba del scroll */
+.mesa {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: block;
+  white-space: nowrap;
+}
+
+.mesa-content {
+  display: inline-block;
+  min-width: 950px;
+  vertical-align: top;
+}
+
+/* Scroll visible */
+.mesa::-webkit-scrollbar {
+  height: 10px;
+}
+.mesa::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+.mesa::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* =====================================================
+   ⚠️ CARTEL DE ERROR - NÚMERO DE MESA REPETIDO
+   ===================================================== */
+#detecta-errores {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 90%;
+  max-width: 600px;
+  pointer-events: none; /* no interfiere con clicks */
+}
+
+.erro-numerorepetido {
+  display: none;
+  background-color: #e53935; /* rojo fuerte */
+  color: #fff;
+  padding: 16px 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: bold;
+  letter-spacing: 1px;
+  animation: aparecer 0.4s ease forwards;
+  opacity: 0;
+}
+
+/* Animación de entrada suave */
+@keyframes aparecer {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+/* ===================================================== */
+/* 💰 CENTRAR BLOQUE DE TOTAL DE MESA */
+/* ===================================================== */
+.total-section {
+  display: flex;
+  justify-content: center;   /* centra horizontalmente */
+  align-items: center;       /* centra verticalmente si tiene altura */
+  gap: 10px;                 /* espacio entre texto y valor */
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 12px;
+}
+/* ===========================================
+   SELECT ACORDEÓN — BASE
+=========================================== */
+.mi-select {
+  position: relative;
+  width: 100%;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Display */
+.mi-select-display {
+  background: #fff;
+  border: 2px solid #9b5de5;
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.mi-select-display:hover {
+  border-color: #5e3bbd;
+}
+
+.mi-select-display input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+}
+
+/* ===========================================
+   LISTA DEL ACORDEÓN (UL)
+=========================================== */
+.mi-select-options {
+  position: absolute;
+  background: #ffffff;
+  border: 2px solid #9b5de5;
+  border-radius: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  width: 100%;
+  display: none;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  animation: fadeIn 0.15s ease-out;
+  padding: 5px 0;
+}
+
+/* Fade suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================================
+   TITULOS DE GRUPO (ACORDEÓN)
+=========================================== */
+.grupo-title {
+  font-weight: bold;
+  font-size: 15px;
+  padding: 10px;
+  background: #f7ecff;
+  color: #5e3bbd;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8ccff;
+  transition: background 0.2s;
+}
+
+.grupo-title:hover {
+  background: #e9d3ff;
+}
+
+/* Flechita */
+.grupo-title span {
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+/* Rotar cuando está abierto */
+.grupo-title.open span {
+  transform: rotate(180deg);
+}
+
+/* ===========================================
+   PRODUCTOS DENTRO DEL GRUPO
+=========================================== */
+.grupo-items {
+  padding-left: 10px;
+  display: none; /* cerrado por defecto */
+}
+
+.grupo-items li {
+  list-style: none;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 5px;
+}
+
+.grupo-items li:hover {
+  background: #f1c40f;
+  color: #000;
+}
+
+/* Scroll del acordeón */
+.mi-select-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mi-select-options::-webkit-scrollbar-thumb {
+  background: #9b5de5;
+  border-radius: 4px;
+}

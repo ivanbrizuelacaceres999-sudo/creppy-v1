@@ -1,0 +1,384 @@
+/* ============================================================ 
+   📅 RESERVACIONES — ESTILOS FINAL MEJORADOS
+   ============================================================ */
+/* ============================
+   📅 CALENDARIO CREPPY 2025
+   ============================ */
+/* =======================================================
+   🟣 TÍTULO DE CANTIDAD DE RESERVAS DEL MES
+   ======================================================= */
+.contador-mes {
+  font-size: 1.4rem;
+  margin: 10px 0 15px;
+  padding: 8px 14px;
+  background: #f3e8ff;
+  color: #5e3bbd;
+  border-left: 5px solid #9b5de5;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+
+/* =======================================================
+   🟣 BOTONES DENTRO DE LAS TARJETAS DE RESERVAS
+   ======================================================= */
+
+.reserva-card .acciones-reserva button {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin-right: 6px;
+  transition: 0.2s ease;
+  font-weight: 600;
+}
+
+/* 🖨️ Botón imprimir */
+.reserv-imprimir {
+  background: #ffe9a8;
+  color: #b27b00;
+}
+.reserv-imprimir:hover {
+  background: #ffd96b;
+}
+
+/* 💳 Método de pago */
+.seleccionar-metodo {
+  background: #dcd4ff;
+  color: #4a30a3;
+}
+.seleccionar-metodo:hover {
+  background: #c8baff;
+}
+
+/* 💸 Pagada */
+.reserv-pagada {
+  background: #c8f7c5;
+  color: #227a22;
+}
+.reserv-pagada:hover {
+  background: #aef0a9;
+}
+
+/* ❌ Cancelar */
+.cancelar-reserva {
+  background: #ffd4d4;
+  color: #c32424;
+}
+.cancelar-reserva:hover {
+  background: #ffb6b6;
+}
+
+
+/* =======================================================
+   🟣 TARJETA DE RESERVA (para que se vea mejor)
+   ======================================================= */
+
+.reserva-card {
+  border: 2px solid #e3d7ff;
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0px 2px 5px rgba(120, 90, 160, 0.15);
+}
+
+.reserva-card h3 {
+  margin-top: 0;
+  color: #6a35d8;
+  font-size: 1.3rem;
+}
+
+/* Contenedor principal */
+#reservaciones-calendario {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 20px auto;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 2px solid #9b5de5; /* lilac */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* HEADER del calendario */
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #5e3bbd; /* violeta Creppy */
+}
+
+/* Botones del header */
+.cal-header button {
+  background: #9b5de5;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.2s;
+}
+
+.cal-header button:hover {
+  background: #5e3bbd;
+  transform: scale(1.05);
+}
+
+/* Grilla del calendario */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+/* Encabezados (Dom, Lun, etc.) */
+.cal-grid > div:nth-child(-n + 7) {
+  font-weight: bold;
+  color: #5e3bbd;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #e0c8ff;
+}
+
+/* Día vacío (antes del día 1) */
+.cal-empty {
+  height: 45px;
+}
+
+/* Estilo base de días */
+.cal-dia {
+  padding: 10px 0;
+  background: #f7f3ff;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  border: 1.5px solid #e5d4ff;
+  transition: 0.2s;
+  user-select: none;
+}
+
+/* Hover */
+.cal-dia:hover {
+  background: #eadcff;
+  transform: scale(1.05);
+}
+
+/* Días que tienen reservas */
+.con-reserva {
+  background: #ffd90033;
+  border: 2px solid #ffcd00;
+  font-weight: bold;
+  color: #a05c00;
+}
+
+.con-reserva:hover {
+  background: #ffeb99;
+  border-color: #e0b400;
+  transform: scale(1.07);
+}
+
+/* Contenedor principal */
+#reservaciones-container {
+  padding: 20px;
+}
+
+/* Botón nueva reserva */
+#btn-nueva-reserva {
+  padding: 9px 16px;
+  font-size: 15px;
+  background: #7A1FA2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-bottom: 20px;
+}
+
+#btn-nueva-reserva:hover {
+  background: #4A0072;
+}
+
+/* ============================================================
+   TARJETAS DE RESERVAS
+   ============================================================ */
+.reserva-card {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  border-left: 5px solid #7A1FA2;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 14px;
+}
+
+.reserva-card h3 {
+  margin: 0 0 6px 0;
+  color: #4A0072;
+}
+
+.reserva-card p {
+  margin: 3px 0;
+}
+
+/* ============================================================
+   MODAL — MÁS ANCHO + SIN SCROLL HORIZONTAL
+   ============================================================ */
+
+.modal-reserva {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: aparecerFondo 0.2s ease-out;
+  z-index: 999999;
+}
+
+@keyframes aparecerFondo {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* MODAL CONTENT — MÁS ANCHO + NO SCROLL HORIZONTAL */
+.modal-content {
+  background: white;
+  width: 95%;
+  max-width: 450px;         /* ← ANCHO MÁS GRANDE */
+  max-height: 85vh;
+  overflow-y: auto;         /* SOLO scroll vertical */
+  overflow-x: hidden;       /* ← QUITA SCROLL ABAJO */
+  padding: 20px;
+  border-radius: 16px;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  animation: slideUp 0.25s ease-out;
+}
+
+/* Scroll vertical */
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: #f0e6ff;
+  border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #7A1FA2;
+  border-radius: 10px;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Título */
+.modal-content h2 {
+  margin-top: 0;
+  color: #4A0072;
+  text-align: center;
+  font-size: 22px;
+}
+
+/* Inputs */
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 2px solid #DDD;
+  font-size: 15px;
+}
+
+.modal-content textarea {
+  height: 80px;
+  resize: none;
+}
+
+/* ============================================================
+   BOTONES MODAL
+   ============================================================ */
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.modal-actions button {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+#guardar-reserva {
+  background: #7A1FA2;
+  color: white;
+}
+
+#guardar-reserva:hover {
+  background: #4A0072;
+}
+
+/* ============================================================
+   BOTÓN X — USANDO TU CLASE modal-close-btn
+   ============================================================ */
+
+.modal-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: #FFE5F8;
+  border: 2px solid #7A1FA2;
+  color: #7A1FA2;
+  font-size: 20px;
+  font-weight: bold;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.modal-close-btn:hover {
+  background: #7A1FA2;
+  color: white;
+  transform: scale(1.12);
+}
+
+/* ============================================================
+   COMBOS / BUFFET
+   ============================================================ */
+
+.combo-item {
+  background: #f4e8ff;
+  border-left: 4px solid #7A1FA2;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+hr {
+  margin: 12px 0;
+  border: none;
+  border-top: 1px solid #CCC;
+}

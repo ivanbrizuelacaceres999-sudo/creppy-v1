@@ -1,0 +1,595 @@
+  <!DOCTYPE html>
+  <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADMINISTRADOR DE MESAS</title>
+
+    <!-- CSS PRINCIPALES -->
+      <link rel="stylesheet" href="mesas.css" /> 
+    <link rel="stylesheet" href="reservas.css" />
+    <link rel="stylesheet" href="cocina.css" />
+    <link rel="stylesheet" href="mainminimenu.css" />
+    <link rel="stylesheet" href="cierrecaja.css"> 
+    <link rel="stylesheet" href="monitor.css"> 
+      <link rel="stylesheet" href="stock.css"> 
+      <link rel="stylesheet" href="usuarios.css"> 
+      <link rel="stylesheet" href="deliverys.css"> 
+    
+
+
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+
+    <!-- ==================== LOGIN ==================== -->
+    <div id="login-overlay">
+      <div id="login-box">
+        <h2>Creppy</h2>
+        <input type="text" id="username" placeholder="Usuario" />
+        <input type="password" id="password" placeholder="Contraseña" />
+        <button id="login-btn">Ingresar</button>
+        <p id="login-error" style="color: red; display: none;">Usuario o contraseña incorrectos</p>
+      </div>
+    </div>
+
+    <!-- FLECHA MENU -->
+    <div id="toggle-arrow">❮</div>
+
+    <!-- MENÚ LATERAL -->
+    <aside id="side-menu">
+      <h1 class="side-menu-title">Creppy</h1>
+
+      <button data-seccion="mesas">Mesas</button>
+      <button data-seccion="reservaciones">Reservaciones</button>
+      <button data-seccion="cocina">Cocina</button>
+
+      <!-- 🔥 CORREGIDO: antes decía 'cierre', ahora coincide EXACTO -->
+      <button data-seccion="cierre-caja">Caja</button>
+
+      <button data-seccion="divUsuarios">Usuarios</button>
+      <button data-seccion="stock">Red Movil </button>
+      <button data-seccion="delivery">Delivery</button>
+
+    </aside>
+
+    <div id="overlay-menu"></div>
+
+
+
+
+
+
+  <!-- ==================== SECCIONES ==================== -->
+
+  <!-- 🟦 GRID DE MESAS (20 CUADRADOS) -->
+  <div id="grid-mesas" class="seccion" style="display:block;">
+    <h1>MESAS</h1>
+    <div id="grid-mesas-container"></div>
+  </div>
+  <!-- 🟨 GESTOR DE MESA -->
+  <!-- 🟨 GESTOR DE MESA -->
+ <div id="mesas" class="seccion">
+
+  <h1>GESTOR DE MESA 🍽️</h1>
+
+  <div id="mensaje-molesto"></div>
+
+  <div id="mesas-container">
+    <div class="mesa">
+
+      <div class="mesa-header">
+        <div class="mesa-header-left">
+          <strong>
+            Mesa <span class="mesa-numero-texto"></span>
+          </strong>
+        </div>
+
+        <div class="mesa-header-total">
+          💰 Total: <span id="total-mesa-header">Gs 0</span>
+        </div>
+
+        <div class="mesa-header-right">
+          <button
+            class="btn-enviar-cocina"
+            onclick="enviarACocina()"
+          >
+            🍳 Enviar a cocina
+          </button>
+        </div>
+      </div>
+
+      <div class="mesa-content">
+
+        <table class="formulario-orden">
+          <thead>
+            <tr>
+              <th>Cant.</th>
+              <th>Consumisión</th>
+              <th class="solo-electron">Cant. Agreg.</th>
+              <th class="solo-electron">Agregados</th>
+            </tr>
+          </thead>
+
+          <tbody id="ordenes-mesa">
+            </tbody>
+        </table>
+
+        <button
+          class="add-orden-btn"
+          onclick="agregarFilaMesaActual()"
+        >
+          ➕ Agregar orden
+        </button>
+
+        <div class="pedidos-mesa" id="pedidos-confirmados">
+          <h3>Pedidos</h3>
+
+          <table class="tabla-pedidos">
+            <thead>
+              <tr>
+                <th>Cant.</th>
+                <th>Pedido</th>
+                <th>Agregados</th>
+                <th>Precio Unit.</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th class="admin">❌</th>
+              </tr>
+            </thead>
+
+            <tbody id="lista-pedidos">
+              </tbody>
+          </table>
+        </div>
+
+        <div class="pagos-mesa admin">
+          <h3>Pagos</h3>
+
+          <div class="metodo-pago-mesa">
+            </div>
+
+          <button
+            type="button"
+            class="btn-agregar-pago admin"
+            onclick="agregarMetodoPagoMesa()"
+          >
+            ➕ Agregar método de pago
+          </button>
+        </div>
+
+        <div class="nota-mesa-container" style="margin-top: 20px; padding: 15px; background: #fff3cd; border: 1px solid #ffeeba; border-radius: 8px;">
+          <label style="font-weight: bold; color: #856404; display: block; margin-bottom: 8px;">
+            📝 Nota para Cocina (Temporal):
+          </label>
+          <textarea 
+            id="nota-temporal-input" 
+            placeholder="Ej: Cliente alérgico, traer cubiertos extra, etc..." 
+            style="width: 100%; height: 60px; border: 1px solid #decba1; border-radius: 4px; padding: 8px; resize: none; font-family: sans-serif;"
+          ></textarea>
+          <button 
+            onclick="guardarNotaTemporal()" 
+            style="margin-top: 8px; background: #856404; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;"
+          >
+            💾 Guardar Nota
+          </button>
+        </div>
+
+        <div class="total-final-mesa">
+          💰 Total: <span id="total-mesa">Gs 0</span>
+        </div>
+
+        <div class="contenedor-botones-cocina">
+          <button class="btn-imprimir-cocina" onclick="imprimirPedidoMesaActual()">
+            🍳 Imprimir pedido
+          </button>
+
+          <button class="btn-marcar-entregado" onclick="marcarPedidoEntregadoMesaActual()">
+            ✅ Marcar entregado
+          </button>
+        </div>
+
+        <div class="acciones-mesa admin">
+          <button class="btn-imprimir admin" onclick="imprimirMesaActual()">
+            🖨️ Imprimir Cuenta
+          </button>
+
+          <button class="btn-descuento admin" onclick="abrirDescuentoMesa()">
+            🏷️ Descuento
+          </button>
+
+          <button class="btn-enviar-cierre admin" onclick="enviarMesaActual()">
+            📤 Enviar al cierre
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-volver-mesas" onclick="volverAlGridMesas()">
+    ⬅ Volver a mesas
+  </button>
+</div>
+
+
+
+
+  <!-- =====================================================
+  🛵 DELIVERY — SECCIÓN
+  Funciona igual que Mesas, controlada por render.js
+  ===================================================== -->
+<div id="delivery" class="seccion" style="display:none;">
+
+  <h1>GESTOR DE DELIVERY 🛵</h1>
+
+  <!-- ===============================
+      GRID DE DELIVERIES
+      =============================== -->
+  <div id="delivery-grid" class="grid-mesas">
+    <!-- botones / cards de delivery -->
+  </div>
+
+  <!-- ===============================
+      DETALLE DELIVERY
+      =============================== -->
+  <div id="delivery-container" style="display:none;">
+
+    <div class="mesa delivery">
+
+      <!-- ===============================
+          HEADER
+          =============================== -->
+      <div class="mesa-header">
+        <div class="mesa-header-left">
+          <strong>
+            Delivery <span class="delivery-numero-texto"></span>
+          </strong>
+        </div>
+
+        <!-- 🆕 TOTAL EN HEADER -->
+        <div class="mesa-header-total">
+          💰 Total: <span id="total-delivery-header">Gs 0</span>
+        </div>
+
+        <div class="mesa-header-right admin">
+          <button
+            class="btn-enviar-cocina"
+            onclick="enviarACocinaDelivery()"
+          >
+            🍳 Enviar a cocina
+          </button>
+
+          <!-- 🆕 NUEVO BOTÓN: IMPRIMIR PEDIDO (COCINA) -->
+          <button
+            class="btn-imprimir-pedido"
+            onclick="imprimirPedidoDeliveryActual()"
+          >
+            🧾 Imprimir pedido
+          </button>
+        </div>
+      </div>
+
+      <!-- ===============================
+          CONTENIDO
+          =============================== -->
+      <div class="mesa-content">
+
+        <!-- ===============================
+            FORMULARIO
+            =============================== -->
+        <table class="formulario-orden">
+          <thead>
+            <tr>
+              <th>Cant.</th>
+              <th>Consumisión</th>
+              <th class="solo-electron">Cant. Agreg.</th>
+              <th class="solo-electron">Agregados</th>
+            </tr>
+          </thead>
+
+          <tbody id="ordenes-delivery">
+            <!-- fila dinámica JS -->
+          </tbody>
+        </table>
+
+        <button
+          class="add-orden-btn"
+          onclick="agregarFilaDeliveryActual()"
+        >
+          ➕ Agregar orden
+        </button>
+
+        <!-- ===============================
+            PEDIDOS
+            =============================== -->
+        <div class="pedidos-mesa">
+          <h3>Pedidos</h3>
+
+          <table class="tabla-pedidos">
+            <thead>
+              <tr>
+                <th>Cant.</th>
+                <th>Pedido</th>
+                <th>Agregados</th>
+                <th>Precio Unit.</th>
+                <th>Total</th>
+                <th class="admin">Estado</th>
+                <th class="admin">❌</th>
+              </tr>
+            </thead>
+
+            <tbody id="lista-pedidos-delivery">
+              <!-- filas JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ===============================
+            PAGOS (🆕)
+            =============================== -->
+        <div class="pagos-mesa admin">
+          <h3>Pagos</h3>
+
+          <div class="metodo-pago-delivery">
+            <!-- pagos render JS -->
+          </div>
+
+          <button
+            type="button"
+            class="btn-agregar-pago admin"
+            onclick="agregarMetodoPagoDelivery()"
+          >
+            ➕ Agregar método de pago
+          </button>
+        </div>
+
+        <!-- ===============================
+            TOTAL FINAL
+            =============================== -->
+        <div class="total-final-mesa">
+          💰 Total: <span id="total-delivery">Gs 0</span>
+        </div>
+
+        <!-- ===============================
+            ACCIONES
+            =============================== -->
+        <div class="acciones-mesa admin">
+          <button
+            class="btn-imprimir"
+            onclick="imprimirDeliveryActual()"
+          >
+            🖨️ Imprimir
+          </button>
+
+          <button
+            class="btn-enviar-cierre"
+            onclick="enviarDeliveryActual()"
+          >
+            📤 Enviar al cierre
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===============================
+        VOLVER
+        =============================== -->
+    <button
+      class="btn-volver-mesas"
+      onclick="volverAlGridDelivery()"
+    >
+      ⬅ Volver a delivery
+    </button>
+
+  </div>
+</div>
+
+
+  <!-- =====================================================
+      RESERVACIONES (NO TOCADO)
+      ===================================================== -->
+  <div id="reservaciones" class="seccion" style="display:none;">
+    <h1>Reservaciones 📅</h1>
+
+    <div id="reservaciones-calendario">
+      Calendario
+    </div>
+
+    <div id="reservaciones-container"></div>
+
+    <button id="btn-nueva-reserva">➕ Nueva reserva</button>
+
+    <div id="reservas-del-dia"></div>
+  </div>
+
+
+
+
+    <!-- COCINA -->
+    <div id="cocina" class="seccion" style="display:none;">
+      <h1>Pedidos en Cocina</h1>
+      <div id="pedidos-container"></div>
+    </div>
+
+    <!-- CIERRE DE CAJA -->
+    <div id="cierre-caja" class="seccion" style="display:none;">
+
+      
+
+      <!-- CONTENEDOR CORRECTO QUE cierredecaja.js NECESITA -->
+      <div id="cierre-container"></div>
+
+    </div>
+
+    <!-- USUARIOS -->
+    
+    <!-- USUARIOS -->
+  <div id="divUsuarios" class="seccion" style="display:none;">
+    <h2>Gestión de Usuarios</h2>
+
+    <div class="form-agregar-usuario">
+      <input type="text" id="nombreUsuario" placeholder="Nombre" />
+      <input type="password" id="passwordUsuario" placeholder="Contraseña" />
+
+      <select id="rolUsuario">
+        <option value="mozo">Mozo</option>
+        <option value="encargado">Encargado</option>
+        <option value="admin">Administrador</option>
+      </select>
+
+      <button id="btnAgregarUsuario">Agregar Usuario</button>
+    </div>
+
+    <h3>Lista de Usuarios</h3>
+    <table id="tablaUsuarios">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  
+
+    <div id="monitor" class="seccion" style="display:none;">
+    <h1>Monitor en Tiempo Real</h1>
+    <div id="monitor-mesas"></div>
+  </div>
+  <!-- STOCK -->
+  <div id="stock" class="seccion" style="display:none;">
+
+    </div>
+  <!-- ====================
+      SCRIPTS
+      ==================== -->
+
+  <!-- 🌐 SOLO WEB: Socket.IO -->
+  <!-- ====================
+      SCRIPTS
+      ==================== -->
+
+  <!-- 🌐 SOLO WEB: Socket.IO BLOQUEANTE -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    if (!window.electronAPI) {
+      window.SERVER_URL = window.location.origin;
+      window.socket = io(window.SERVER_URL);
+      console.log("🟢 Socket.IO cargado (WEB)");
+    }
+  </script>
+
+
+  <!-- RESTO DE SCRIPTS -->
+  <script src="apiAdapter.js"></script>
+  <script src="datos.js"></script>
+  <script src="mesasUI.js"></script>
+  <script src="deliveryUI.js"></script>
+  <script src="render.js"></script>
+  <script src="minimenu.js"></script>
+  <script src="cierredecaja.js"></script>
+  <script src="stock.js"></script>
+  <script src="reservas.js"></script>
+
+  <script>
+  window.addEventListener("DOMContentLoaded", () => {
+    // 🌐 WEB (celulares)
+    if (!window.electronAPI) {
+      console.log("🌐 Web detectado — cargando socket y luego cocina");
+
+      const script = document.createElement("script");
+      script.src = "/socket.io/socket.io.js";
+
+      script.onload = () => {
+        console.log("🟣 Socket.IO cargado");
+        window.socket = io();
+
+        // 🚀 Ahora sí cargamos cocina.js
+        const cocinaJS = document.createElement("script");
+        cocinaJS.src = "cocina.js";
+        document.body.appendChild(cocinaJS);
+      };
+
+      document.head.appendChild(script);
+    }
+
+    // 🖥️ ELECTRON
+    else {
+      console.log("🖥️ Electron detectado — cocina.js directo");
+      
+      const cocinaJS = document.createElement("script");
+      cocinaJS.src = "cocina.js";
+      document.body.appendChild(cocinaJS);
+    }
+  });
+  </script>
+
+  <!-- 🟣 MONITOR — solo Electron -->
+  <script src="monitor.js"></script>
+
+
+  <!-- LOGIN SOLO PARA WEB -->
+  <script>
+    if (!window.electronAPI) {
+
+      // 🔐 LOGIN WEB
+      window.electronLoginWeb = async function (username, password) {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+
+        const data = await res.json();
+
+        // ===============================
+        // 🔒 CONTROL DE CLASE .admin
+        // ===============================
+        if (data && data.rol) {
+          aplicarPermisosPorRol(data.rol);
+        }
+
+        return data;
+      };
+
+      // ===============================
+      // 👮‍♂️ PERMISOS POR ROL
+      // ===============================
+      function aplicarPermisosPorRol(rol) {
+
+        // helper que oculta o muestra
+        const actualizar = () => {
+          document.querySelectorAll(".admin").forEach(el => {
+            el.style.display = (rol === "admin") ? "" : "none";
+          });
+        };
+
+        // aplicar ahora
+        actualizar();
+
+        // aplicar también a elementos creados después
+        const observer = new MutationObserver(() => {
+          actualizar();
+        });
+
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+
+        console.log("🔐 Permisos aplicados. Rol:", rol);
+      }
+    }
+  </script>
+
+
+
+  </body>
+  </html>

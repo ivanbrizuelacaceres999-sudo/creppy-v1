@@ -1,0 +1,170 @@
+/* =====================================================
+   🎨 PALETA CREPPY
+   ===================================================== */
+:root {
+  --creppy-purple: #c9a3c9;      /* lila principal */
+  --creppy-purple-soft: #e9d8ea; /* fondo lila suave */
+  --creppy-yellow: #f1c75b;      /* amarillo principal */
+  --creppy-yellow-soft: #fff3d4; /* amarillo crema */
+  --creppy-text-dark: #3a2e3f;
+}
+
+/* =====================================================
+   🧭 MENÚ PRINCIPAL — CREPPY STOCK
+   ===================================================== */
+
+body {
+  background: var(--creppy-purple-soft);
+}
+
+#menu-principal {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* ===============================
+   🔘 BOTONES DEL MENÚ
+   =============================== */
+
+#menu-principal button {
+  min-width: 190px;
+  padding: 22px 32px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+
+  border: none;
+  border-radius: 14px;
+
+  background: var(--creppy-yellow-soft);
+  color: var(--creppy-text-dark);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+/* Hover / active */
+#menu-principal button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+}
+
+#menu-principal button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* ===============================
+   🎯 COLORES POR SECCIÓN
+   =============================== */
+
+#btn-insumos {
+  background: var(--creppy-yellow-soft);
+}
+
+#btn-productos {
+  background: var(--creppy-purple);
+  color: #fff;
+}
+
+#btn-stock {
+  background: #f7dea0; /* amarillo más suave aún */
+}
+
+/* =====================================================
+   📦 VISTAS
+   ===================================================== */
+
+.vista {
+  display: none;
+  padding: 24px;
+  color: var(--creppy-text-dark);
+}
+
+/* =====================================================
+   ⬅ BOTÓN VOLVER AL MENÚ
+   ===================================================== */
+
+#btn-volver-menu {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--creppy-purple);
+  color: #fff;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+
+  z-index: 999;
+}
+
+#btn-volver-menu:hover {
+  background: #b58db5;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+#btn-volver-menu:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+/* =====================================================
+   🟣 LOGO TEXTO — CREPPY (ESTILO LOGO REAL)
+   ===================================================== */
+
+.creppy-logo-wrap {
+  position: fixed;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  pointer-events: none;
+}
+
+.creppy-logo {
+  padding: 10px 22px;
+}
+
+.creppy-word {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+
+  /* degradado amarillo → rosado */
+  background: linear-gradient(135deg,
+    #ffd966 0%,
+    #ffb347 25%,
+    #ff8ccf 70%,
+    #ff5fa2 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  text-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.35),
+    0 10px 20px rgba(0, 0, 0, 0.25);
+
+  font-family: Pacifico, "Segoe Script", "Brush Script MT", cursive;
+}

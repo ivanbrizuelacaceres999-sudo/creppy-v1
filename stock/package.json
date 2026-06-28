@@ -1,0 +1,41 @@
+{
+  "name": "creppy-stock",
+  "version": "1.0.0",
+  "description": "Creppy Stock - App de stock independiente (Electron + MongoDB)",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [
+    "electron",
+    "mongodb",
+    "stock",
+    "creppy"
+  ],
+  "author": "Creppy",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.0.3",
+    "socket.io-client": "^4.8.3"
+  },
+  "devDependencies": {
+    "electron": "28.2.0",
+    "electron-builder": "^26.8.1",
+    "electron-reload": "^2.0.0-alpha.1"
+  },
+  "build": {
+    "appId": "com.creppy.stock",
+    "productName": "Creppy Stock",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

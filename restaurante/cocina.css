@@ -1,0 +1,253 @@
+/* =====================================================
+   🍳 COCINA — ESTILOS GENERALES
+   ===================================================== */
+
+#cocina {
+  width: 100%;
+}
+
+#pedidos-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+/* =====================================================
+   🧭 TABS (ACTIVOS / ENTREGADOS)
+   Pequeños, discretos, mismo look que el sistema
+   ===================================================== */
+
+.cocina-tabs {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cocina-tab-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.cocina-tab-btn:hover {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.cocina-tab-btn.active {
+  opacity: 1;
+}
+
+/* 🟢 Activos */
+.cocina-tab-btn.activos {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* 🟤 Entregados */
+.cocina-tab-btn.entregados {
+  background: #e6d3b3;
+  color: #5a3e1b;
+}
+
+.cocina-badge {
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(0,0,0,0.15);
+}
+
+/* =====================================================
+   📦 TARJETA PEDIDO
+   ===================================================== */
+
+.pedido {
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  cursor: default;
+  background: #ffffff;
+}
+
+/* Delivery */
+.pedido-delivery {
+  background: #fff3cd;
+  border: 2px solid #ffe08a;
+}
+
+/* Pedido listo */
+.pedido-listo {
+  background: #d4edda;
+  border: 2px solid #b7dfc5;
+}
+
+/* =====================================================
+   🧾 TÍTULOS
+   ===================================================== */
+
+.pedido h1 {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+.pedido h2 {
+  margin: 4px 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* =====================================================
+   📋 ITEMS
+   ===================================================== */
+
+.cocina-items {
+  list-style: none;
+  padding-left: 0;
+  margin: 10px 0;
+}
+
+.cocina-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+/* Item entregado → verde suave */
+.cocina-item.item-entregado {
+  background: #c3e6cb;
+  opacity: 0.85;
+}
+
+/* Fila superior del item */
+.cocina-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =====================================================
+   ➕ AGREGADOS
+   ===================================================== */
+
+.agregados-cocina {
+  margin-top: 6px;
+  margin-left: 14px;
+  padding-left: 10px;
+  border-left: 2px solid #f0c400;
+}
+
+.agregados-cocina li {
+  list-style: none;
+  margin: 3px 0;
+  font-size: 0.85em;
+  color: #333;
+  font-weight: 500;
+}
+
+/* =====================================================
+   🔘 BOTONES
+   ===================================================== */
+
+.botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn-cocina {
+  flex: 1;
+  padding: 8px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Pedido listo */
+.btn-pedido-listo {
+  background: #28a745;
+  color: #fff;
+}
+
+/* Entregar todo */
+.btn-entregar-todo {
+  background: #ffc107;
+  color: #000;
+}
+
+/* Botón item listo (reemplaza la X) */
+.btn-item-listo {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: #28a745;
+  color: #fff;
+}
+
+.btn-item-listo[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   💬 COMENTARIOS
+   ===================================================== */
+
+.comentarios-box {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f5f5f5;
+  font-size: 14px;
+}
+
+.comentario-item {
+  margin-bottom: 6px;
+}
+
+.comentario-item .meta {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.comentario-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.comentario-input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* =====================================================
+   📭 SIN PEDIDOS
+   ===================================================== */
+
+.sin-pedidos {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 18px;
+  opacity: 0.6;
+  margin-top: 40px;
+}

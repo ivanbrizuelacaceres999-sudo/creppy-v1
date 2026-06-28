@@ -1,0 +1,42 @@
+{
+  "name": "creppy",
+  "version": "1.0.0",
+  "description": "Sistema de gestión para restaurante Creppy 🍽️",
+  "main": "main.js",
+  "author": "Iván Brizuela",
+  "license": "ISC",
+  "keywords": [
+    "electron",
+    "express",
+    "mongodb",
+    "restaurante",
+    "gestion"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "npx electron-packager . CreppyApp --platform=win32 --arch=x64 --icon=icon.ico --out=dist --overwrite --prune=true --asar",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "electron-store": "^11.0.2",
+    "escpos": "^3.0.0-alpha.6",
+    "escpos-usb": "^3.0.0-alpha.4",
+    "express": "^4.21.2",
+    "jspdf": "^3.0.4",
+    "mongodb": "^6.11.0",
+    "mongoose": "^7.5.0",
+    "pdfkit": "^0.17.2",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "electron": "^38.3.0",
+    "electron-packager": "^17.1.2",
+    "electron-reload": "^2.0.0-alpha.1",
+    "nodemon": "^3.1.10"
+  }
+}

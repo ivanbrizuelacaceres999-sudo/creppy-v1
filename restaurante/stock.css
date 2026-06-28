@@ -1,0 +1,192 @@
+/* =========================================================
+   🎨 STOCK / RECETAS — ESTILO CREPPY (BLANCO + LILA + AMARILLO)
+   ========================================================= */
+
+/* Fondo general blanco */
+#stock {
+  background: #ffffff;
+  color: #333;
+  padding: 20px;
+  font-family: "Inter", sans-serif;
+}
+
+/* Caja principal igual que una tarjeta del monitor */
+.stock-wrapper {
+  background: #faf7ff;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border: 2px solid #ebe2ff;
+}
+
+/* Título principal */
+.stock-wrapper h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 10px;
+  color: #5e3bbd;
+}
+
+/* Subtítulos */
+.stock-wrapper h2,
+.stock-wrapper h3 {
+  color: #5e3bbd;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* =========================================================
+   🟣 BOTÓN “Nueva Receta”
+   ========================================================= */
+.btn-crear {
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffe177, #ffcf33);
+  color: #5e3bbd;
+  border: 2px solid #e5c100;
+  box-shadow: 0 3px 8px rgba(255,200,0,0.35);
+  margin-bottom: 16px;
+}
+
+.btn-crear:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(255,200,0,0.45);
+}
+
+/* =========================================================
+   📝 FORMULARIO DE RECETA
+   ========================================================= */
+
+.form-receta {
+  background: #f6f0ff;
+  border-radius: 18px;
+  padding: 20px;
+  border: 2px solid #ebe2ff;
+  margin-top: 18px;
+}
+
+/* Inputs y selects igual que en monitor */
+.form-receta input,
+.form-receta select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #c9b7ff;
+  background: #ffffff;
+  color: #333;
+}
+
+/* =========================================================
+   🟣 TABLA DE INGREDIENTES (estilo del monitor)
+   ========================================================= */
+
+.tabla-stock {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.tabla-stock thead tr {
+  background: #f1e7ff;
+}
+
+.tabla-stock th {
+  padding: 10px;
+  text-align: left;
+  color: #5e3bbd;
+  font-weight: 700;
+}
+
+.tabla-stock td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e2d4ff;
+  color: #444;
+}
+
+.celda-precio {
+  font-weight: 700;
+  color: #5e3bbd;
+  text-align: right;
+}
+
+/* Botón borrar */
+.btn-del {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ffcf33;
+  color: #5e3bbd;
+  border: 2px solid #e5c100;
+  cursor: pointer;
+}
+
+.btn-del:hover {
+  transform: translateY(-2px);
+}
+
+/* Agregar ingrediente */
+.btn-agregar {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #9b5de5;
+  color: #ffffff;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.btn-agregar:hover {
+  background: #b985ff;
+}
+
+/* =========================================================
+   🟡 TOTAL FINAL
+   ========================================================= */
+
+.total-box {
+  margin-top: 18px;
+  padding: 16px;
+  background: #fff7d1;
+  border-radius: 12px;
+  border: 1px solid #ffe89a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-box strong {
+  font-size: 18px;
+  color: #c48900;
+}
+
+#precioTotal {
+  font-size: 20px;
+  font-weight: 800;
+  color: #c48900;
+}
+
+/* =========================================================
+   🟣 BOTÓN GUARDAR
+   ========================================================= */
+
+.btn-guardar {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffe177, #ffcf33);
+  color: #5e3bbd;
+  border: 2px solid #e5c100;
+  box-shadow: 0 3px 8px rgba(255,200,0,0.35);
+}
+
+.btn-guardar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(255,200,0,0.45);
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Creppy Stock</title>
+
+  <meta http-equiv="Cache-Control" content="no-store" />
+
+  <!-- CSS (sin tocar) -->
+  <link rel="stylesheet" href="insumos.css">
+  <link rel="stylesheet" href="estadisiticas.css">
+  <link rel="stylesheet" href="stokc.css">
+  <link rel="stylesheet" href="menus.css">
+  <link rel="stylesheet" href="productos.css">
+</head>
+
+<body>
+
+  <!-- 🟣 LOGO -->
+  <div id="creppy-logo" class="creppy-logo-wrap">
+    <div class="creppy-logo">
+      <span class="creppy-word">Creppy</span>
+    </div>
+  </div>
+
+  <!-- 🧭 MENÚ -->
+  <div id="menu-principal">
+    <button id="btn-insumos">📦 Insumos</button>
+    <button id="btn-productos">🧾 Productos</button>
+    <button id="btn-stock">📊 Stock</button>
+    <button id="btn-estadisticas">📈 Creppy Stock</button>
+  </div>
+
+  <!-- ⬅ VOLVER -->
+  <button id="btn-volver-menu" style="display:none;">
+    ⬅ Volver al menú
+  </button>
+
+  <!-- 📦 INSUMOS -->
+  <div id="vista-insumos" class="vista"></div>
+
+  <!-- 🧾 PRODUCTOS -->
+  <div id="vista-productos" class="vista">
+    <h2>🧾 Productos</h2>
+    <p>En construcción…</p>
+  </div>
+
+  <!-- 📊 STOCK -->
+  <div id="vista-stock" class="vista">
+    <h2>📊 Stock</h2>
+    <div id="stock-container"></div>
+    <div id="detalle-producto" style="display:none;"></div>
+  </div>
+
+  <!-- 📈 ESTADÍSTICAS / CREPPY STOCK -->
+  <div id="vista-estadisticas" class="vista">
+    <h2>📈 Creppy Stock</h2>
+    <div id="estadisticas-container">
+      <p>En construcción…</p>
+    </div>
+  </div>
+
+  <!-- 🧠 CONTROL VISTAS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const menu = document.getElementById("menu-principal");
+      const btnVolver = document.getElementById("btn-volver-menu");
+      const logo = document.getElementById("creppy-logo");
+
+      const vistas = {
+        insumos: document.getElementById("vista-insumos"),
+        productos: document.getElementById("vista-productos"),
+        stock: document.getElementById("vista-stock"),
+        estadisticas: document.getElementById("vista-estadisticas"),
+      };
+
+      function ocultarTodo() {
+        Object.values(vistas).forEach(v => v.style.display = "none");
+      }
+
+      function mostrarVista(nombre) {
+        ocultarTodo();
+        menu.style.display = "none";
+        logo.style.display = "none";
+        btnVolver.style.display = "inline-block";
+        vistas[nombre].style.display = "block";
+      }
+
+      document.getElementById("btn-insumos").onclick      = () => mostrarVista("insumos");
+      document.getElementById("btn-productos").onclick   = () => mostrarVista("productos");
+      document.getElementById("btn-stock").onclick       = () => mostrarVista("stock");
+      document.getElementById("btn-estadisticas").onclick = () => mostrarVista("estadisticas");
+
+      btnVolver.onclick = () => {
+        ocultarTodo();
+        btnVolver.style.display = "none";
+        menu.style.display = "flex";
+        logo.style.display = "block";
+      };
+
+      ocultarTodo();
+    });
+  </script>
+
+  <!-- MÓDULOS -->
+  <script src="insumos.js"></script>
+  <script src="productos.js"></script>
+  <script src="stock.js"></script>
+  <script src="datos.js"></script>
+  <script src="estadisticas.js"></script>
+
+</body>
+</html>

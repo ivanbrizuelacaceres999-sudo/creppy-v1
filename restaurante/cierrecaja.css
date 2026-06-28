@@ -1,0 +1,500 @@
+/* ============================================================
+   🎨 ESTILO GENERAL CIERRE DE CAJA — CREPPY STYLE (VERSIÓN NUEVA)
+   ============================================================ */
+
+#cierre-container {
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Títulos */
+#cierre-container h1,
+.cierre-wrapper h1 {
+  font-size: 35px;
+  text-align: center;
+  color: #7A1FA2;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(122,31,162,0.15);
+}
+
+#cierre-container h2,
+.cierre-wrapper h2 {
+  color: #4A0072;
+  margin-top: 25px;
+  font-size: 22px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid #E5CCF5;
+}
+
+.cierre-wrapper h3 {
+  font-size: 18px;
+  color: #7A1FA2;
+  margin-bottom: 6px;
+}
+
+/* ============================================================
+   🔷 SELECT DE FECHAS
+   ============================================================ */
+.buscador-row {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+#select-cierres {
+  width: 250px;
+  padding: 10px 15px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: 2px solid #7A1FA2;
+  background: #fff;
+  color: #4A0072;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+#select-cierres:hover {
+  border-color: #4A0072;
+}
+
+#select-cierres:focus {
+  box-shadow: 0 0 5px #7A1FA2;
+}
+
+/* ============================================================
+   📦 TARJETA DE CIERRE ANTERIOR
+   ============================================================ */
+.cierre-anterior-card {
+  background: #ffffff;
+  border: 2px solid #ddd;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  position: relative;
+}
+
+.cierre-anterior-card h3 {
+  font-size: 20px;
+  color: #4A0072;
+  margin-bottom: 10px;
+  border-left: 5px solid #7A1FA2;
+  padding-left: 10px;
+}
+
+.cierre-anterior-card p {
+  margin: 4px 0;
+  color: #333;
+  font-size: 15px;
+}
+
+.mesa-antigua {
+  background: #f7f1ff;
+  padding: 8px 10px;
+  border-left: 4px solid #7A1FA2;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+/* Botón X */
+.cerrar-cierre-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #7A1FA2;
+  cursor: pointer;
+  font-weight: bold;
+}
+.cerrar-cierre-btn:hover {
+  color: #4A0072;
+}
+
+/* ============================================================
+   🔶 FECHA + CAJA INICIAL
+   ============================================================ */
+.fecha-section input,
+.caja-inicial-input-row input {
+  width: 200px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #7A1FA2;
+  outline: none;
+  font-size: 15px;
+  margin-right: 10px;
+}
+
+.fecha-section input:focus,
+.caja-inicial-input-row input:focus {
+  box-shadow: 0 0 5px #7A1FA2;
+}
+
+.fecha-section button,
+#btn-guardar-caja {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background: #7A1FA2;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.fecha-section button:hover,
+#btn-guardar-caja:hover {
+  background: #4A0072;
+}
+
+/* Estado confirmado */
+.confirmado-texto {
+  font-size: 17px;
+  font-weight: bold;
+  color: #4A0072;
+  background: #f3e6ff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+/* ============================================================
+   🟪 RETIROS DE CAJA
+   ============================================================ */
+.retiro-section {
+  margin-top: 25px;
+  background: #faf6ff;
+  padding: 15px;
+  border-radius: 12px;
+  border-left: 5px solid #7A1FA2;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+
+.retiro-section input {
+  width: 220px;
+  padding: 10px 12px;
+  border: 2px solid #7A1FA2;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  margin-right: 10px;
+}
+
+/* Quitar flechitas */
+.retiro-section input[type="number"]::-webkit-inner-spin-button,
+.retiro-section input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.retiro-section button {
+  padding: 10px 17px;
+  border-radius: 8px;
+  background: #7A1FA2;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+.retiro-section button:hover {
+  background: #4A0072;
+}
+
+/* ============================================================
+   📊 TARJETAS DE TOTALES
+   ============================================================ */
+.resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.resumen-card {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  border-left: 5px solid #7A1FA2;
+  border-top: 2px solid #eee;
+  border-right: 2px solid #eee;
+  border-bottom: 2px solid #eee;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.resumen-card h3 {
+  color: #7A1FA2;
+  margin-bottom: 5px;
+}
+
+.resumen-card p {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* ============================================================
+   🪑 TARJETAS DE MESAS CERRADAS
+   ============================================================ */
+.mesas-container {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 15px;
+}
+
+.mesa-card {
+  background: #ffffff;
+  border-left: 5px solid #7A1FA2;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.mesa-card h3 {
+  color: #4A0072;
+}
+
+.mesa-card ul {
+  margin-left: 10px;
+  padding-left: 0;
+}
+
+.mesa-card li {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+/* ============================================================
+   🔥 BOTÓN CERRAR CAJA
+   ============================================================ */
+.btn-cerrar-caja {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  background: #FFD54F;
+  color: #4A0072;
+  font-weight: bold;
+  margin-top: 30px;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+}
+
+.btn-cerrar-caja:hover {
+  background: #ffca28;
+  box-shadow: 0 0 7px #FFD54F;
+}
+/* =====================================================
+   📂 CIERRES ANTERIORES — BUSCADOR + ACORDEÓN
+   ===================================================== */
+
+.buscador-cierres-section {
+  background: #faf7ff;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 28px;
+  border: 2px solid #ebe2ff;
+}
+
+/* =========================
+   🔎 BUSCADOR FECHA
+   ========================= */
+
+.buscador-fecha-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+#buscar-fecha {
+  flex: 1;
+  min-width: 160px;
+  padding: 10px 12px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: 2px solid #d7c9ff;
+  outline: none;
+}
+
+#buscar-fecha:focus {
+  border-color: #9b7cff;
+}
+
+#btn-buscar-cierre,
+#btn-limpiar-busqueda {
+  padding: 10px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#btn-buscar-cierre {
+  background: #9b7cff;
+  color: #fff;
+}
+
+#btn-buscar-cierre:hover {
+  background: #8664ff;
+}
+
+#btn-limpiar-busqueda {
+  background: #e8e0ff;
+  color: #4a3f7a;
+}
+
+#btn-limpiar-busqueda:hover {
+  background: #d9ccff;
+}
+
+/* =========================
+   🗂️ ACORDEÓN POR MES
+   ========================= */
+.cierres-acordeon {
+  overflow-y: auto;
+}
+
+.mes-accordion {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1.8px solid #e2d8ff;
+  overflow: hidden;
+}
+
+.mes-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #f3eeff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mes-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.mes-accordion[open] summary {
+  background: #e9e1ff;
+}
+
+.badge-cantidad {
+  font-size: 13px;
+  background: #9b7cff;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+/* =========================
+   📅 LISTA DE FECHAS
+   ========================= */
+
+.lista-fechas {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+.btn-fecha-cierre {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  background: #faf7ff;
+  border: 1.5px solid #e1d7ff;
+  transition: all 0.15s ease;
+}
+
+.btn-fecha-cierre:hover {
+  background: #f0eaff;
+  transform: translateY(-1px);
+}
+
+.btn-fecha-cierre:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   📦 CIERRE ANTERIOR
+   ========================= */
+
+#cierre-anterior-box {
+  margin-top: 22px;
+}
+
+.detalle-placeholder {
+  padding: 14px;
+  color: #777;
+  font-style: italic;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1.5px dashed #ddd;
+}
+/* =========================
+   📜 SCROLL EN CIERRES ANTERIORES
+   ========================= */
+
+/* contenedor general del acordeón */
+.cierres-acordeon {
+  max-height: 320px;      /* ajustá a gusto: 280 / 300 / 350 */
+  overflow-y: auto;
+  padding-right: 6px;    /* espacio para scrollbar */
+}
+
+/* scrollbar prolijo (Chrome / Edge) */
+.cierres-acordeon::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cierres-acordeon::-webkit-scrollbar-thumb {
+  background: #cbbdff;
+  border-radius: 10px;
+}
+
+.cierres-acordeon::-webkit-scrollbar-thumb:hover {
+  background: #b4a3ff;
+}
+
+.cierres-acordeon::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* =========================
+   📜 SCROLL DENTRO DE CADA MES
+   ========================= */
+
+.lista-fechas {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* scrollbar prolijo (Chrome / Edge) */
+.lista-fechas::-webkit-scrollbar {
+  width: 7px;
+}
+
+.lista-fechas::-webkit-scrollbar-thumb {
+  background: #d2c6ff;
+  border-radius: 10px;
+}
+
+.lista-fechas::-webkit-scrollbar-thumb:hover {
+  background: #bfaeff;
+}
+
+.lista-fechas::-webkit-scrollbar-track {
+  background: transparent;
+}

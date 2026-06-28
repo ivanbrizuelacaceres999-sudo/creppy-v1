@@ -1,0 +1,176 @@
+#menu-container {
+    position: fixed;
+    top: 20px;
+    left: 20px; /* antes era right */
+    z-index: 1000;
+    font-family: sans-serif;
+}
+
+#menu-button {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 4px;
+}
+
+#menu-content {
+    display: none; /* oculto por defecto */
+    margin-top: 5px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    padding: 10px;
+}
+
+#menu-content ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#menu-content ul li {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+#menu-content ul li:hover {
+    background-color: #f0f0f0;
+}
+
+/* main.css */
+
+/* ===== TIPOGRAFÍA GENERAL ===== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f5f5f5;
+}
+
+/* ===== MINI MENÚ ===== */
+#menu-container {
+    position: fixed;
+    top: 20px;
+    left: 20px; /* izquierda */
+    z-index: 1000;
+    cursor: pointer;
+}
+
+#menu-icon {
+    font-size: 24px;
+    user-select: none;
+}
+
+#menu-content {
+    display: none;
+    position: absolute;
+    top: 30px;
+    left: 0;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    min-width: 150px;
+    border-radius: 5px;
+}
+
+#menu-content.open {
+    display: block;
+}
+
+#menu-content button {
+    display: block;
+    width: 100%;
+    padding: 5px;
+    margin: 2px 0;
+    background: #eee;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+#menu-content button:hover {
+    background: #ddd;
+}
+
+/* ===== CABECERA ===== */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+/* Contenedor para alinear checkbox + texto */
+.label-enviar-cocina {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* espacio entre el círculo y el texto */
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Checkbox redondo */
+.enviar-cocina-check {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #4CAF50;
+  border-radius: 50%;        /* hace el círculo perfecto */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #fff;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* Cuando está marcado */
+.enviar-cocina-check:checked {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+}
+
+/* Palomita centrada dentro del círculo */
+.enviar-cocina-check:checked::after {
+  content: "✓";
+  color: #fff;
+  font-size: 16px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Opcional: efecto hover */
+.enviar-cocina-check:hover {
+  border-color: #388E3C;
+}
+
+
+
+/* Hace que la tabla dentro de cada mesa se pueda desplazar a los lados */
+.mesa-content {
+  overflow-x: auto;     /* permite el scroll horizontal */
+  -webkit-overflow-scrolling: touch; /* scroll suave en móviles */
+}
+
+.mesa-content table {
+  min-width: 900px;     /* asegura que el contenido no se comprima demasiado */
+  border-collapse: collapse;
+}
+
+/* Opcional: estilo más visible del scroll */
+.mesa-content::-webkit-scrollbar {
+  height: 8px;
+}
+
+.mesa-content::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.mesa-content::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

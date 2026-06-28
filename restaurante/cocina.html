@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cocina 🧑‍🍳</title>
+  <link rel="stylesheet" href="cocina.css">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f8f8f8; }
+    h1 { text-align: center; margin-bottom: 20px; }
+    .mesa-pedido { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); cursor: pointer; position: relative; }
+    .mesa-pedido h2 { margin: 0 0 10px 0; }
+    .mesa-pedido ul { margin: 0 0 10px 20px; padding: 0; }
+    .mesa-pedido button { padding: 6px 12px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    .mesa-pedido.expandido { background: #e6f7ff; }
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); z-index: 10; }
+  </style>
+</head>
+<body>
+  <h1>Pedidos en Cocina</h1>
+  <div id="pedidos-container"></div>
+
+  <script>
+    const contenedorPedidos = document.getElementById('pedidos-container');
+    let overlay = null;
+
+    function renderizarPedidos(pedidos) {
+      contenedorPedidos.innerHTML = '';
+
+      // Agrupar pedidos por mesa
+      const pedidosPorMesa = {};
+      pedidos.forEach(p => {
+        if (!pedidosPorMesa[p.mesa]) pedidosPorMesa[p.mesa] = [];
+        pedidosPorMesa[p.mesa].push(p);
+      });
+
+      Object.keys(pedidosPorMesa).forEach((mesaNumero, indexGlobal) => {
+        const divMesa = document.createElement('div');
+        divMesa.classList.add('mesa-pedido');
+
+        const titulo = document.createElement('h2');
+        titulo.textContent = `Pedido ${indexGlobal + 1} - Mesa ${mesaNumero}`;
+        divMesa.appendChild(titulo);
+
+        const ul = document.createElement('ul');
+
+        pedidosPorMesa[mesaNumero].forEach(pedido => {
+          if (pedido.items && pedido.items.length) {
+            pedido.items.forEach(item => {
+              const cantidad = item.cantidad ?? '?';
+              const consumicion = item.consumicion ?? '?';
+              const agregados = (item.agregados && item.agregados.length) ? ` (Agregados: ${item.agregados.join(', ')})` : '';
+              const li = document.createElement('li');
+              li.textContent = `${cantidad} x ${consumicion}${agregados}`;
+              ul.appendChild(li);
+            });
+          }
+        });
+
+        divMesa.appendChild(ul);
+
+        // Botón "Pedido Listo"
+        const btnListo = document.createElement('button');
+        btnListo.textContent = 'Pedido Listo ✅';
+        btnListo.classList.add('btn-listo');
+        btnListo.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (window.electronAPI) window.electronAPI.marcarPedidoListo(indexGlobal);
+          divMesa.classList.remove('expandido');
+          if (overlay) { overlay.remove(); overlay = null; }
+        });
+        divMesa.appendChild(btnListo);
+
+        // Expansión al hacer click en la tarjeta
+        divMesa.addEventListener('click', () => {
+          if (divMesa.classList.contains('expandido')) {
+            divMesa.classList.remove('expandido');
+            if (overlay) { overlay.remove(); overlay = null; }
+          } else {
+            divMesa.classList.add('expandido');
+            overlay = document.createElement('div');
+            overlay.classList.add('overlay');
+            overlay.addEventListener('click', () => {
+              divMesa.classList.remove('expandido');
+              overlay.remove();
+              overlay = null;
+            });
+            document.body.appendChild(overlay);
+          }
+        });
+
+        contenedorPedidos.appendChild(divMesa);
+      });
+    }
+
+    // Escuchar cambios desde main
+    if (window.electronAPI) {
+      window.electronAPI.actualizarPedidos((pedidos) => renderizarPedidos(pedidos));
+      // Eliminar obtenerPedidos si no se usa para evitar el error
+      // window.electronAPI.obtenerPedidos().then(pedidos => renderizarPedidos(pedidos));
+    }
+  </script>
+</body>
+</html>
